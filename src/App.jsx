@@ -11,10 +11,10 @@ function SuccessScreen({ nome, voltarAoInicio }) {
     const novosElementos = Array.from({ length: 45 }).map((_, i) => ({
       id: i,
       emoji: emojis[Math.floor(Math.random() * emojis.length)],
-      left: Math.random() * 95, 
-      delay: Math.random() * 6,  
-      size: Math.random() * (45 - 25) + 25, 
-      duration: Math.random() * (6 - 4) + 4 
+      left: Math.random() * 95,
+      delay: Math.random() * 6,
+      size: Math.random() * (45 - 25) + 25,
+      duration: Math.random() * (6 - 4) + 4
     }));
     setElementos(novosElementos);
   }, []);
@@ -83,7 +83,7 @@ function StartScreen({ onStart, onAdmin }) {
   return (
     <div style={styles.container} className="no-print">
       <video autoPlay muted loop playsInline style={styles.bgVideo}>
-        <source src="/meuvideo.mp4" type="video/mp4" />
+        <source src="./meuvideo.mp4" type="video/mp4" />
       </video>
       <div style={styles.overlay}>
         <h1 style={styles.mainTitle} onDoubleClick={onAdmin}>
@@ -100,7 +100,7 @@ function StartScreen({ onStart, onAdmin }) {
 
 function ComandaImpressao({ pedido }) {
   if (!pedido) return null;
-  
+
   const dataAtual = new Date().toLocaleDateString("pt-BR");
   const horaAtual = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 
@@ -109,17 +109,17 @@ function ComandaImpressao({ pedido }) {
       <div style={stylesComanda.comandaCorpo}>
         <h1 style={stylesComanda.titulo}>JG LANCHES</h1>
         <p style={stylesComanda.divisor}>=============================</p>
-        
+
         <div style={stylesComanda.blocoDestaque}>
           PEDIDO: #{pedido.idPedido || "0000"}
         </div>
-        
+
         <p style={stylesComanda.divisor}>-----------------------------</p>
-        
+
         <p style={stylesComanda.textoGrande}><strong>CLIENTE:</strong> {pedido.cliente ? pedido.cliente.toUpperCase() : ""}</p>
         <p style={stylesComanda.textoGrande}><strong>HORA:</strong> {horaAtual} ({dataAtual})</p>
         <p style={stylesComanda.textoGrande}><strong>RETIRADA:</strong> {pedido.tipoEntrega ? pedido.tipoEntrega.toUpperCase() : ""}</p>
-        
+
         {pedido.tipoEntrega === "Entrega" && pedido.endereco && (
           <div style={stylesComanda.blocoEndereco}>
             <p style={{ margin: "5px 0" }}><strong>RUA:</strong> {pedido.endereco.rua ? pedido.endereco.rua.toUpperCase() : ""}, {pedido.endereco.numero}</p>
@@ -127,11 +127,11 @@ function ComandaImpressao({ pedido }) {
             {pedido.endereco.complemento && <p style={{ margin: "5px 0" }}><strong>OBS:</strong> {pedido.endereco.complemento.toUpperCase()}</p>}
           </div>
         )}
-        
+
         <p style={stylesComanda.divisor}>=============================</p>
-        
+
         <h2 style={{ textAlign: "center", fontSize: "24px", margin: "10px 0", fontWeight: "bold" }}>ITENS DO PEDIDO</h2>
-        
+
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <tbody>
             {pedido.itens && pedido.itens.map((item, idx) => (
@@ -151,22 +151,22 @@ function ComandaImpressao({ pedido }) {
             ))}
           </tbody>
         </table>
-        
+
         <p style={stylesComanda.divisor}>=============================</p>
-        
+
         <div style={{ margin: "15px 0", fontSize: "18px" }}>
           <p style={{ margin: "5px 0" }}>SUBTOTAL: R$ {pedido.subtotal ? pedido.subtotal.toFixed(2) : "0.00"}</p>
           {pedido.tipoEntrega === "Entrega" && <p style={{ margin: "5px 0" }}>TAXA ENTREGA: R$ {pedido.taxaEntrega ? pedido.taxaEntrega.toFixed(2) : "0.00"}</p>}
-         <p style={{ margin: "5px 0" }}>
-  TAXA PAGAMENTO:
-  R$ {(pedido.taxaPagamento || 0).toFixed(2)}
-</p>
-          
+          <p style={{ margin: "5px 0" }}>
+            TAXA PAGAMENTO:
+            R$ {(pedido.taxaPagamento || 0).toFixed(2)}
+          </p>
+
           <div style={stylesComanda.blocoTotal}>
             TOTAL: R$ {pedido.totalFinal ? pedido.totalFinal.toFixed(2) : "0.00"}
           </div>
         </div>
-        
+
         <p style={stylesComanda.divisor}>-----------------------------</p>
         <p style={{ ...stylesComanda.textoGrande, textAlign: "center", fontWeight: "bold" }}>
           PAGAMENTO: {pedido.pagamento ? pedido.pagamento.toUpperCase() : ""}
@@ -181,63 +181,63 @@ function ComandaImpressao({ pedido }) {
 function TotemScreen({ voltar, onFinalizarSucesso, setDadosImpressao }) {
   const [categorias, setCategorias] = useState([]);
   const [produtos, setProdutos] = useState([]);
-const [grupos, setGrupos] = useState([]);
+  const [grupos, setGrupos] = useState([]);
   // Carregamento preventivo e seguro do LocalStorage
-useEffect(() => {
-  try {
-    const cats =
-      JSON.parse(
-        localStorage.getItem("categorias")
-      ) || [];
+  useEffect(() => {
+    try {
+      const cats =
+        JSON.parse(
+          localStorage.getItem("categorias")
+        ) || [];
 
-    const produtosBrutos =
-      JSON.parse(
-        localStorage.getItem("produtos")
-      ) || [];
-const gruposSalvos =
-  JSON.parse(
-    localStorage.getItem("grupos")
-  ) || [];
-const produtosTratados =
-      produtosBrutos.map((p) => ({
-        ...p,
+      const produtosBrutos =
+        JSON.parse(
+          localStorage.getItem("produtos")
+        ) || [];
+      const gruposSalvos =
+        JSON.parse(
+          localStorage.getItem("grupos")
+        ) || [];
+      const produtosTratados =
+        produtosBrutos.map((p) => ({
+          ...p,
 
-        nome:
-          (p.nome || "").trim(),
+          nome:
+            (p.nome || "").trim(),
 
-        categoria:
-          (p.categoria || "").trim(),
+          categoria:
+            (p.categoria || "").trim(),
 
-        gruposVinculados:
-          p.gruposVinculados || [],
+          gruposVinculados:
+            p.gruposVinculados || [],
 
-        grupos:
-          p.grupos ||
-          p.complementos ||
-          []
-      }));
+          grupos:
+            p.grupos ||
+            p.complementos ||
+            []
+        }));
 
-    setCategorias(
-      cats.map(cat => ({
-        ...cat,
-        nome: (cat.nome || "").trim()
-      }))
-    );
+      setCategorias(
+        cats.map(cat => ({
+          ...cat,
+          nome: (cat.nome || "").trim()
+        }))
+      );
 
-    setProdutos(produtosTratados);
-setGrupos(gruposSalvos);
-    console.log(
-      "Produtos tratados:",
-      produtosTratados
-    );
+      setProdutos(produtosTratados);
+      setGrupos(gruposSalvos);
+      console.log(
+        "Produtos tratados:",
+        produtosTratados
+      );
 
-  } catch (e) {
-    console.error(
-      "Erro ao carregar",
-      e
-    );
-  }
-}, []);
+    } catch (e) {
+      console.error(
+        "Erro ao carregar",
+        e
+      );
+    }
+  }, []);
 
   const [categoriaSelecionada, setCategoriaSelecionada] = useState(null);
   const [busca, setBusca] = useState("");
@@ -247,98 +247,98 @@ setGrupos(gruposSalvos);
   const [animarCarrinho, setAnimarCarrinho] = useState(false);
   const [nomeCliente, setNomeCliente] = useState("");
   const [mostrarTeclado, setMostrarTeclado] = useState(false);
-const [mostrarTecladoBusca, setMostrarTecladoBusca] = useState(false); 
+  const [mostrarTecladoBusca, setMostrarTecladoBusca] = useState(false);
   const [tipoEntrega, setTipoEntrega] = useState("Retirar");
-const [pagamento, setPagamento] = useState("pix");
+  const [pagamento, setPagamento] = useState("pix");
   const [rua, setRua] = useState("");
   const [numeroCasa, setNumeroCasa] = useState("");
   const [bairro, setBairro] = useState("");
   const [complemento, setComplemento] = useState("");
-const [produtoSelecionado, setProdutoSelecionado] = useState(null);
+  const [produtoSelecionado, setProdutoSelecionado] = useState(null);
 
-const [mostrarGrupos, setMostrarGrupos] =
-  useState(false);
+  const [mostrarGrupos, setMostrarGrupos] =
+    useState(false);
 
-const [selecoesGrupos, setSelecoesGrupos] =
-  useState({});
-  const [mensagemErro,setMensagemErro] =
-useState("");
-const taxaEntrega = 3;
+  const [selecoesGrupos, setSelecoesGrupos] =
+    useState({});
+  const [mensagemErro, setMensagemErro] =
+    useState("");
+  const taxaEntrega = 3;
 
-const taxas = {
-  dinheiro: 0,
-  pix: 0,
-  debito: 0.02,
-  credito: 0.03,
-  vale: 0.07
-};
+  const taxas = {
+    dinheiro: 0,
+    pix: 0,
+    debito: 0.02,
+    credito: 0.03,
+    vale: 0.07
+  };
 
-const taxaPagamento =
-taxas[pagamento] ?? 0;
+  const taxaPagamento =
+    taxas[pagamento] ?? 0;
 
-// ESTADOS E VALIDAÇÃO DO CUPOM
+  // ESTADOS E VALIDAÇÃO DO CUPOM
   const [cupomTexto, setCupomTexto] = useState("");
   const [mostrarTecladoCupom, setMostrarTecladoCupom] = useState(false);
   const [cupomAplicado, setCupomAplicado] = useState(null);
   const [alertaCupom, setAlertaCupom] = useState("");
 
-const aplicarCupomDesconto = () => {
+  const aplicarCupomDesconto = () => {
 
-const cupomLimpo =
-cupomTexto.replace(/\s+/g,"").toUpperCase();
+    const cupomLimpo =
+      cupomTexto.replace(/\s+/g, "").toUpperCase();
 
-const cuponsSalvos =
-JSON.parse(
-localStorage.getItem("cupons")
-) || [];
-
-
-const cupomEncontrado =
-cuponsSalvos.find(c =>
-
-c.codigo === cupomLimpo &&
-c.ativo === true
-
-);
+    const cuponsSalvos =
+      JSON.parse(
+        localStorage.getItem("cupons")
+      ) || [];
 
 
-if(!cupomEncontrado){
+    const cupomEncontrado =
+      cuponsSalvos.find(c =>
 
-setAlertaCupom(
-"⚠ Cupom inválido ou expirado."
-);
+        c.codigo === cupomLimpo &&
+        c.ativo === true
 
-setTimeout(()=>
-setAlertaCupom("")
-,4000);
-
-return;
-
-}
+      );
 
 
-setCupomAplicado({
+    if (!cupomEncontrado) {
 
-tipo:cupomEncontrado.tipo,
+      setAlertaCupom(
+        "⚠ Cupom inválido ou expirado."
+      );
 
-valor:
-cupomEncontrado.tipo==="porcentagem"
-? Number(cupomEncontrado.valor)/100
-: Number(cupomEncontrado.valor),
+      setTimeout(() =>
+        setAlertaCupom("")
+        , 4000);
 
-nome:cupomEncontrado.codigo
+      return;
 
-});
+    }
 
-setAlertaCupom(
 
-`Cupom ${cupomEncontrado.codigo} aplicado! 🎉`
+    setCupomAplicado({
 
-);
+      tipo: cupomEncontrado.tipo,
 
-setMostrarTecladoCupom(false);
+      valor:
+        cupomEncontrado.tipo === "porcentagem"
+          ? Number(cupomEncontrado.valor) / 100
+          : Number(cupomEncontrado.valor),
 
-};
+      nome: cupomEncontrado.codigo
+
+    });
+
+    setAlertaCupom(
+
+      `Cupom ${cupomEncontrado.codigo} aplicado! 🎉`
+
+    );
+
+    setMostrarTecladoCupom(false);
+
+  };
 
   const converterPreco = (preco) => {
     if (!preco) return 0;
@@ -361,68 +361,68 @@ setMostrarTecladoCupom(false);
     setCarrinho(prev => prev.filter(item => item.id !== id));
   };
 
-// SUBTOTAL
-const subtotal = carrinho.reduce((total, item) => {
-  const preco = Number(item.preco) || 0;
-  const qtd = Number(item.quantidade) || 1;
+  // SUBTOTAL
+  const subtotal = carrinho.reduce((total, item) => {
+    const preco = Number(item.preco) || 0;
+    const qtd = Number(item.quantidade) || 1;
 
-  return total + (preco * qtd);
+    return total + (preco * qtd);
 
-}, 0);
+  }, 0);
 
-// ENTREGA
-const valorEntrega =
-tipoEntrega === "Entrega"
-? taxaEntrega
-: 0;
+  // ENTREGA
+  const valorEntrega =
+    tipoEntrega === "Entrega"
+      ? taxaEntrega
+      : 0;
 
-// BASE
-const valorBase =
-subtotal + valorEntrega;
+  // BASE
+  const valorBase =
+    subtotal + valorEntrega;
 
-// DESCONTO
-let valorDesconto = 0;
+  // DESCONTO
+  let valorDesconto = 0;
 
-if (cupomAplicado) {
+  if (cupomAplicado) {
 
-  valorDesconto =
-    cupomAplicado.tipo === "porcentagem"
+    valorDesconto =
+      cupomAplicado.tipo === "porcentagem"
 
-    ? valorBase *
-      Number(cupomAplicado.valor)
+        ? valorBase *
+        Number(cupomAplicado.valor)
 
-    : Math.min(
-        Number(cupomAplicado.valor),
-        valorBase
-      );
-}
+        : Math.min(
+          Number(cupomAplicado.valor),
+          valorBase
+        );
+  }
 
-// APÓS CUPOM
-const valorPosCupom = Math.max(
-  0,
-  valorBase - valorDesconto
-);
+  // APÓS CUPOM
+  const valorPosCupom = Math.max(
+    0,
+    valorBase - valorDesconto
+  );
 
-const taxaSelecionada =
-  Number(taxas[pagamento]) || 0;
+  const taxaSelecionada =
+    Number(taxas[pagamento]) || 0;
 
-const valorTaxaPagamento =
-  valorPosCupom * taxaSelecionada;
+  const valorTaxaPagamento =
+    valorPosCupom * taxaSelecionada;
 
-const totalFinal =
-  valorPosCupom + valorTaxaPagamento;
+  const totalFinal =
+    valorPosCupom + valorTaxaPagamento;
 
-// CONTADOR DO CARRINHO
-const totalItensCarrinho =
-Array.isArray(carrinho)
+  // CONTADOR DO CARRINHO
+  const totalItensCarrinho =
+    Array.isArray(carrinho)
 
-? carrinho.reduce(
-(total,item)=>
-total + (item?.quantidade || 0),
-0
-)
+      ? carrinho.reduce(
+        (total, item) =>
+          total + (item?.quantidade || 0),
+        0
+      )
 
-: 0;
+      : 0;
 
   useEffect(() => {
     if (animarCarrinho) {
@@ -431,77 +431,77 @@ total + (item?.quantidade || 0),
     }
   }, [animarCarrinho]);
 
-function adicionarAoCarrinho(produto) {
-  if (!produto) return;
+  function adicionarAoCarrinho(produto) {
+    if (!produto) return;
 
-  const gruposDoProduto = grupos.filter(
-  grupo =>
-    produto.gruposVinculados?.includes(
-      grupo.id
-    )
-);
-
-if (gruposDoProduto.length > 0) {
-
-  setProdutoSelecionado({
-    ...produto,
-    grupos: gruposDoProduto
-  });
-
-  setSelecoesGrupos({});
-  setMostrarGrupos(true);
-
-  return;
-}
-  setAnimarCarrinho(true);
-
-  const produtoComGrupos = {
-    ...produto,
-    grupos: gruposDoProduto
-  };
-
-  setCarrinho(prev => {
-
-    const existe = prev.find(
-      item => item.id === produto.id
+    const gruposDoProduto = grupos.filter(
+      grupo =>
+        produto.gruposVinculados?.includes(
+          grupo.id
+        )
     );
 
-    if (
-      existe &&
-      gruposDoProduto.length===0
-    ){
+    if (gruposDoProduto.length > 0) {
 
-      return prev.map(item=>
-        item.id===produto.id
-        ?{
-            ...item,
-            quantidade:
-            (item.quantidade||1)+1
-         }
-        :item
+      setProdutoSelecionado({
+        ...produto,
+        grupos: gruposDoProduto
+      });
+
+      setSelecoesGrupos({});
+      setMostrarGrupos(true);
+
+      return;
+    }
+    setAnimarCarrinho(true);
+
+    const produtoComGrupos = {
+      ...produto,
+      grupos: gruposDoProduto
+    };
+
+    setCarrinho(prev => {
+
+      const existe = prev.find(
+        item => item.id === produto.id
       );
 
-    }
+      if (
+        existe &&
+        gruposDoProduto.length === 0
+      ) {
 
-    return [
+        return prev.map(item =>
+          item.id === produto.id
+            ? {
+              ...item,
+              quantidade:
+                (item.quantidade || 1) + 1
+            }
+            : item
+        );
 
-      ...prev,
-
-      {
-        ...produtoComGrupos,
-        quantidade:1
       }
 
-    ];
+      return [
 
-  });
+        ...prev,
 
-}
+        {
+          ...produtoComGrupos,
+          quantidade: 1
+        }
 
-const executarImpressaoEPedido = () => {
-    if (!nomeCliente || !nomeCliente.trim()) { 
-      alert("Por favor, digite seu nome antes de finalizar."); 
-      return; 
+      ];
+
+    });
+
+  }
+
+  const executarImpressaoEPedido = () => {
+    if (!nomeCliente || !nomeCliente.trim()) {
+      alert("Por favor, digite seu nome antes de finalizar.");
+      return;
     }
     if (tipoEntrega === "Entrega" && (!rua || !numeroCasa || !bairro)) {
       alert("Por favor, preencha os campos obrigatórios de endereço (Rua, Número e Bairro).");
@@ -531,16 +531,16 @@ const executarImpressaoEPedido = () => {
       pagamento: pagamento,
       itens: itensTratados,
       subtotal: Number(subtotal) || 0,
-      taxaEntrega: valorEntrega, 
-      taxaPagamento: valorTaxaPagamento, 
+      taxaEntrega: valorEntrega,
+      taxaPagamento: valorTaxaPagamento,
       totalFinal: Number(totalFinal) || 0,
       desconto: Number(valorDesconto) || 0,
       cupomNome: cupomAplicado ? cupomAplicado.nome : null,
-      endereco: { 
-        rua: rua || "", 
-        numero: numeroCasa || "", 
-        bairro: bairro || "", 
-        complemento: complemento || "" 
+      endereco: {
+        rua: rua || "",
+        numero: numeroCasa || "",
+        bairro: bairro || "",
+        complemento: complemento || ""
       }
     };
 
@@ -549,7 +549,7 @@ const executarImpressaoEPedido = () => {
     setTimeout(() => {
       window.print();
       onFinalizarSucesso(nomeCliente);
-    }, 300); 
+    }, 300);
   };
 
   return (
@@ -562,126 +562,126 @@ const executarImpressaoEPedido = () => {
           🛒 {totalItensCarrinho}
         </div>
       </div>
-{categoriaSelecionada !== null && (
+      {categoriaSelecionada !== null && (
 
-<div
-style={{
-margin:"20px 0 30px 0"
-}}
->
+        <div
+          style={{
+            margin: "20px 0 30px 0"
+          }}
+        >
 
-<input
-type="text"
-placeholder="🔍 O que você quer hoje?"
-value={busca}
-readOnly
-onClick={()=>
-setMostrarTecladoBusca(true)
-}
+          <input
+            type="text"
+            placeholder="🔍 O que você quer hoje?"
+            value={busca}
+            readOnly
+            onClick={() =>
+              setMostrarTecladoBusca(true)
+            }
 
-style={{
-width:"100%",
-padding:"18px 25px",
-borderRadius:"50px",
-border:"2px solid #222",
-background:"#111",
-color:"#fff",
-fontSize:"18px",
-outline:"none"
-}}
-/>
+            style={{
+              width: "100%",
+              padding: "18px 25px",
+              borderRadius: "50px",
+              border: "2px solid #222",
+              background: "#111",
+              color: "#fff",
+              fontSize: "18px",
+              outline: "none"
+            }}
+          />
 
-</div>
+        </div>
 
-)}
+      )}
 
-{mostrarTecladoBusca && (
+      {mostrarTecladoBusca && (
 
-<div
-style={{
-position:"fixed",
-bottom:"0",
-left:"0",
-width:"100%",
+        <div
+          style={{
+            position: "fixed",
+            bottom: "0",
+            left: "0",
+            width: "100%",
 
-display:"flex",
-flexWrap:"wrap",
-justifyContent:"center",
-gap:"10px",
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: "10px",
 
-padding:"25px",
+            padding: "25px",
 
-background:"#111",
+            background: "#111",
 
-borderTop:"2px solid #333",
+            borderTop: "2px solid #333",
 
-zIndex:"999999",
+            zIndex: "999999",
 
-borderRadius:"25px 25px 0 0",
+            borderRadius: "25px 25px 0 0",
 
-boxShadow:"0 -8px 30px rgba(0,0,0,.6)"
-}}
->
+            boxShadow: "0 -8px 30px rgba(0,0,0,.6)"
+          }}
+        >
 
-{"QWERTYUIOPASDFGHJKLZXCVBNM".split("").map(letra=>(
+          {"QWERTYUIOPASDFGHJKLZXCVBNM".split("").map(letra => (
 
-<button
-key={letra}
-style={styles.tecla}
-onClick={()=>
-setBusca(busca + letra)
-}
->
+            <button
+              key={letra}
+              style={styles.tecla}
+              onClick={() =>
+                setBusca(busca + letra)
+              }
+            >
 
-{letra}
+              {letra}
 
-</button>
+            </button>
 
-))}
+          ))}
 
-<button
-style={styles.teclaEspecial}
-onClick={()=>
-setBusca(
-busca.slice(0,-1)
-)
-}
->
+          <button
+            style={styles.teclaEspecial}
+            onClick={() =>
+              setBusca(
+                busca.slice(0, -1)
+              )
+            }
+          >
 
-⌫
+            ⌫
 
-</button>
+          </button>
 
-<button
-style={styles.teclaEspecial}
-onClick={()=>
-setBusca(busca + " ")
-}
->
+          <button
+            style={styles.teclaEspecial}
+            onClick={() =>
+              setBusca(busca + " ")
+            }
+          >
 
-Espaço
+            Espaço
 
-</button>
+          </button>
 
-<button
-style={styles.teclaEspecial}
-onClick={()=>
-setMostrarTecladoBusca(false)
-}
->
+          <button
+            style={styles.teclaEspecial}
+            onClick={() =>
+              setMostrarTecladoBusca(false)
+            }
+          >
 
-OK
+            OK
 
-</button>
+          </button>
 
-</div>
+        </div>
 
-)}
+      )}
 
       {categoriaSelecionada === null ? (
         <div style={styles.categoriaGrid}>
           {categorias.length === 0 ? (
-            <h2 style={{color: "#aaa", gridColumn: "1/-1", textAlign: "center"}}>Nenhuma categoria cadastrada no Painel Admin.</h2>
+            <h2 style={{ color: "#aaa", gridColumn: "1/-1", textAlign: "center" }}>Nenhuma categoria cadastrada no Painel Admin.</h2>
           ) : (
             categorias.map((categoria, index) => (
               <div key={index} style={styles.categoriaCard} onClick={() => setCategoriaSelecionada(categoria.nome)}>
@@ -695,51 +695,51 @@ OK
         <>
 
           <div style={styles.grid}>
-           {produtos
-.filter(
-p =>
+            {produtos
+              .filter(
+                p =>
 
-p &&
+                  p &&
 
-p.categoria?.trim() ===
-categoriaSelecionada?.trim() &&
+                  p.categoria?.trim() ===
+                  categoriaSelecionada?.trim() &&
 
-p.ativo !== false &&
+                  p.ativo !== false &&
 
-p.nome
-?.toLowerCase()
-.includes(
-busca.toLowerCase()
-)
+                  p.nome
+                    ?.toLowerCase()
+                    .includes(
+                      busca.toLowerCase()
+                    )
 
-)
-.map(produto => (
-              <div key={produto.id} style={styles.card}>
-                <img src={produto.imagem || "/placeholder.png"} alt="" style={styles.imagem} />
-                <h2 style={{color:"#fff"}}>
-  {String(produto.nome || "").trim()}
-</h2>
+              )
+              .map(produto => (
+                <div key={produto.id} style={styles.card}>
+                  <img src={produto.imagem || "./placeholder.png"} alt="" style={styles.imagem} />
+                  <h2 style={{ color: "#fff" }}>
+                    {String(produto.nome || "").trim()}
+                  </h2>
 
-<p>{produto.descricao || ""}</p>
+                  <p>{produto.descricao || ""}</p>
 
-<h3>
-  R$ {converterPreco(produto.preco).toFixed(2)}
-</h3>
-                <button
-  style={styles.addButton}
-  onClick={() => adicionarAoCarrinho(produto)}
->
-  Adicionar
-</button>
-              </div>
-            ))}
+                  <h3>
+                    R$ {converterPreco(produto.preco).toFixed(2)}
+                  </h3>
+                  <button
+                    style={styles.addButton}
+                    onClick={() => adicionarAoCarrinho(produto)}
+                  >
+                    Adicionar
+                  </button>
+                </div>
+              ))}
           </div>
         </>
       )}
 
-{/* BARRA INFERIOR ESTILO BK (BOTTOM SHEET) */}
+      {/* BARRA INFERIOR ESTILO BK (BOTTOM SHEET) */}
       {carrinho.length > 0 && (
-        <div 
+        <div
           style={{
             ...styles.carrinhoSidebar,
             transform: "translateY(0)",
@@ -748,11 +748,11 @@ busca.toLowerCase()
           }}
         >
           {/* TOPO DA BARRA INFERIOR - SEMPRE VISÍVEL */}
-          <div 
-            style={{ 
-              display: "flex", 
-              justifyContent: "space-between", 
-              alignItems: "center", 
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
               height: "40px",
               cursor: "pointer",
               borderBottom: carrinhoExpandido ? "1px dashed #333" : "none",
@@ -767,14 +767,14 @@ busca.toLowerCase()
                 🛒 MEU PEDIDO ({totalItensCarrinho} {totalItensCarrinho === 1 ? "item" : "itens"})
               </h2>
             </div>
-            
+
             {/* TOTAL PERMANENTE - VISÍVEL COM O CARRINHO FECHADO */}
             <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
               <span style={{ color: "#00cc66", fontSize: "28px", fontWeight: "900" }}>
                 Total: R$ {(totalFinal || 0).toFixed(2)}
               </span>
               {!carrinhoExpandido && (
-                <button 
+                <button
                   style={{ ...styles.finalizarBtn, marginTop: 0, width: "auto", padding: "10px 25px" }}
                   onClick={(e) => {
                     e.stopPropagation(); // Evita conflito de cliques
@@ -791,7 +791,7 @@ busca.toLowerCase()
           {carrinhoExpandido && (
             <div style={{ animation: "fadeIn 0.3s ease", marginTop: "10px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", alignItems: "start" }}>
-                
+
                 {/* LADO ESQUERDO: LISTA DE ITENS COMPRADOS */}
                 <div>
                   <h3 style={{ color: "#ffcc00", fontSize: "22px", marginBottom: "15px" }}>Itens Selecionados</h3>
@@ -821,7 +821,7 @@ busca.toLowerCase()
                       );
                     })}
                   </div>
-                  
+
                   <div style={{ marginTop: "20px", background: "#1a1a1a", padding: "15px", borderRadius: "15px" }}>
                     <p style={{ margin: "5px 0", fontSize: "16px" }}>Subtotal itens: R$ {(subtotal || 0).toFixed(2)}</p>
                     {tipoEntrega === "Entrega" && <p style={{ margin: "5px 0", color: "#ffcc00", fontSize: "16px" }}>Taxa Entrega: R$ {taxaEntrega.toFixed(2)}</p>}
@@ -833,7 +833,7 @@ busca.toLowerCase()
                 {/* LADO DIREITO: DADOS DO CLIENTE E FINALIZAÇÃO */}
                 <div>
                   <h3 style={{ color: "#ffcc00", fontSize: "22px", marginBottom: "15px" }}>Dados do Pedido</h3>
-                  
+
                   <label style={{ fontSize: "14px", color: "#aaa" }}>Seu Nome:</label>
                   <input style={styles.inputCheckout} placeholder="Toque para digitar seu nome" value={nomeCliente} readOnly onClick={() => setMostrarTeclado(true)} />
 
@@ -847,7 +847,7 @@ busca.toLowerCase()
                       <button style={styles.teclaEspecial} onClick={() => setMostrarTeclado(false)}>OK</button>
                     </div>
                   )}
-      
+
                   {tipoEntrega === "Entrega" && (
                     <div style={{ display: "grid", gridTemplateColumns: "3fr 1fr", gap: "10px" }}>
                       <input style={styles.inputCheckout} placeholder="Rua" value={rua} onChange={(e) => setRua(e.target.value)} />
@@ -858,44 +858,44 @@ busca.toLowerCase()
                   )}
 
                   <label style={{ fontSize: "14px", color: "#aaa" }}>Forma de Pagamento:</label>
-<select
-  style={styles.inputCheckout}
-  value={pagamento}
-  onChange={(e) => setPagamento(e.target.value)}
->
-  <option value="dinheiro">
-    Dinheiro (Pagar no Caixa)
-  </option>
+                  <select
+                    style={styles.inputCheckout}
+                    value={pagamento}
+                    onChange={(e) => setPagamento(e.target.value)}
+                  >
+                    <option value="dinheiro">
+                      Dinheiro (Pagar no Caixa)
+                    </option>
 
-  <option value="pix">
-    PIX (Pagar no Caixa)
-  </option>
+                    <option value="pix">
+                      PIX (Pagar no Caixa)
+                    </option>
 
-  <option value="debito">
-    Cartão de Débito
-  </option>
+                    <option value="debito">
+                      Cartão de Débito
+                    </option>
 
-  <option value="credito">
-    Cartão de Crédito
-  </option>
+                    <option value="credito">
+                      Cartão de Crédito
+                    </option>
 
-  <option value="vale">
-    Vale Alimentação / Refeição
-  </option>
-</select>
+                    <option value="vale">
+                      Vale Alimentação / Refeição
+                    </option>
+                  </select>
 
                   {/* CAMPO DE VALIDAÇÃO DE CUPOM */}
                   <label style={{ fontSize: "14px", color: "#aaa", display: "block", marginTop: "15px" }}>Possui Cupom de Desconto?</label>
                   <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                    <input 
-                      style={{ ...styles.inputCheckout, marginTop: "5px", marginBottom: "5px" }} 
-                      placeholder="Toque para inserir cupom" 
-                      value={cupomTexto} 
-                      readOnly 
-                      onClick={() => setMostrarTecladoCupom(true)} 
+                    <input
+                      style={{ ...styles.inputCheckout, marginTop: "5px", marginBottom: "5px" }}
+                      placeholder="Toque para inserir cupom"
+                      value={cupomTexto}
+                      readOnly
+                      onClick={() => setMostrarTecladoCupom(true)}
                     />
                     {cupomAplicado && (
-                      <button 
+                      <button
                         style={{ background: "#ff4444", border: "none", borderRadius: "10px", color: "#fff", padding: "15px", cursor: "pointer", fontWeight: "bold" }}
                         onClick={() => { setCupomAplicado(null); setCupomTexto(""); }}
                       >
@@ -932,248 +932,248 @@ busca.toLowerCase()
         </div>
       )}
 
-{mostrarGrupos && produtoSelecionado && (
-
-<div style={{
-position:"fixed",
-top:0,
-left:0,
-width:"100%",
-height:"100%",
-background:"rgba(0,0,0,.95)",
-zIndex:999999,
-padding:"30px",
-overflowY:"auto"
-}}>
-
-<div style={{
-display:"flex",
-justifyContent:"space-between",
-alignItems:"center",
-marginBottom:"25px"
-}}>
-
-<button
-style={{
-background:"#ffcc00",
-border:"none",
-padding:"12px 25px",
-borderRadius:"12px",
-fontWeight:"bold",
-cursor:"pointer",
-fontSize:"16px"
-}}
-
-onClick={()=>{
-
-setMostrarGrupos(false);
-setProdutoSelecionado(null);
-setSelecoesGrupos({});
-setMensagemErro("");
-
-}}
-
->
-
-⬅ Voltar
-
-</button>
-
-</div>
-
-<h1 style={{
-color:"#fff",
-marginBottom:"30px"
-}}>
-{produtoSelecionado.nome}
-</h1>
-
-{mensagemErro && (
-
-<div style={{
-background:"#ffcc00",
-color:"#000",
-padding:"15px",
-borderRadius:"12px",
-marginBottom:"20px",
-fontWeight:"bold",
-fontSize:"18px",
-textAlign:"center",
-animation:"fadeIn .3s"
-}}>
-
-{mensagemErro}
-
-</div>
-
-)}
-
-{produtoSelecionado.grupos.map(
-(grupo,index)=>(
-
-<div
-key={index}
-style={{
-background:"#111",
-padding:"20px",
-borderRadius:"15px",
-marginBottom:"20px"
-}}
->
+      {mostrarGrupos && produtoSelecionado && (
+
+        <div style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          background: "rgba(0,0,0,.95)",
+          zIndex: 999999,
+          padding: "30px",
+          overflowY: "auto"
+        }}>
+
+          <div style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "25px"
+          }}>
+
+            <button
+              style={{
+                background: "#ffcc00",
+                border: "none",
+                padding: "12px 25px",
+                borderRadius: "12px",
+                fontWeight: "bold",
+                cursor: "pointer",
+                fontSize: "16px"
+              }}
+
+              onClick={() => {
+
+                setMostrarGrupos(false);
+                setProdutoSelecionado(null);
+                setSelecoesGrupos({});
+                setMensagemErro("");
+
+              }}
+
+            >
+
+              ⬅ Voltar
+
+            </button>
+
+          </div>
+
+          <h1 style={{
+            color: "#fff",
+            marginBottom: "30px"
+          }}>
+            {produtoSelecionado.nome}
+          </h1>
+
+          {mensagemErro && (
+
+            <div style={{
+              background: "#ffcc00",
+              color: "#000",
+              padding: "15px",
+              borderRadius: "12px",
+              marginBottom: "20px",
+              fontWeight: "bold",
+              fontSize: "18px",
+              textAlign: "center",
+              animation: "fadeIn .3s"
+            }}>
+
+              {mensagemErro}
+
+            </div>
+
+          )}
+
+          {produtoSelecionado.grupos.map(
+            (grupo, index) => (
+
+              <div
+                key={index}
+                style={{
+                  background: "#111",
+                  padding: "20px",
+                  borderRadius: "15px",
+                  marginBottom: "20px"
+                }}
+              >
 
-<h2 style={{
-color:"#ffcc00"
-}}>
-{grupo.nome}
-</h2>
+                <h2 style={{
+                  color: "#ffcc00"
+                }}>
+                  {grupo.nome}
+                </h2>
 
-{grupo.opcoes.map(
-(opcao,i)=>(
+                {grupo.opcoes.map(
+                  (opcao, i) => (
 
-<button
-key={i}
-style={{
-display:"flex",
-alignItems:"center",
-justifyContent:"space-between",
-width:"100%",
-padding:"15px",
-margin:"10px 0",
-background:
-selecoesGrupos[grupo.nome]?.nome === opcao.nome
-? "#ffcc00"
-: "#222",
-border:"2px solid #333",
-borderRadius:"15px",
-color:
-selecoesGrupos[grupo.nome]?.nome === opcao.nome
-? "#000"
-: "#fff",
-cursor:"pointer",
-fontSize:"18px",
-fontWeight:"bold"
-}}
+                    <button
+                      key={i}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        width: "100%",
+                        padding: "15px",
+                        margin: "10px 0",
+                        background:
+                          selecoesGrupos[grupo.nome]?.nome === opcao.nome
+                            ? "#ffcc00"
+                            : "#222",
+                        border: "2px solid #333",
+                        borderRadius: "15px",
+                        color:
+                          selecoesGrupos[grupo.nome]?.nome === opcao.nome
+                            ? "#000"
+                            : "#fff",
+                        cursor: "pointer",
+                        fontSize: "18px",
+                        fontWeight: "bold"
+                      }}
 
-onClick={()=>{
+                      onClick={() => {
 
-setSelecoesGrupos({
+                        setSelecoesGrupos({
 
-...selecoesGrupos,
+                          ...selecoesGrupos,
 
-[grupo.nome]:{
-nome:opcao.nome,
-preco:Number(opcao.preco) || 0
-}
+                          [grupo.nome]: {
+                            nome: opcao.nome,
+                            preco: Number(opcao.preco) || 0
+                          }
 
-});
+                        });
 
-console.log(opcao);
+                        console.log(opcao);
 
-}}
+                      }}
 
->
+                    >
 
-<div>
-  {opcao.nome}
-</div>
+                      <div>
+                        {opcao.nome}
+                      </div>
 
-<div>
-  {Number(opcao.preco) > 0
-    ? `+R$ ${Number(opcao.preco).toFixed(2)}`
-    : "Grátis"}
-</div>
-</button>
+                      <div>
+                        {Number(opcao.preco) > 0
+                          ? `+R$ ${Number(opcao.preco).toFixed(2)}`
+                          : "Grátis"}
+                      </div>
+                    </button>
 
-))
+                  ))
 
-}
+                }
 
-</div>
+              </div>
 
-))
+            ))
 
-}
+          }
 
-<button
+          <button
 
-style={styles.finalizarBtn}
+            style={styles.finalizarBtn}
 
-onClick={()=>{
+            onClick={() => {
 
-const obrigatoriosPendentes =
-produtoSelecionado.grupos.some(
+              const obrigatoriosPendentes =
+                produtoSelecionado.grupos.some(
 
-grupo =>
+                  grupo =>
 
-grupo.obrigatorio &&
+                    grupo.obrigatorio &&
 
-!selecoesGrupos[grupo.nome]
+                    !selecoesGrupos[grupo.nome]
 
-);
+                );
 
-if(obrigatoriosPendentes){
+              if (obrigatoriosPendentes) {
 
-setMensagemErro(
-"⚠ Escolha os itens obrigatórios antes de continuar"
-);
+                setMensagemErro(
+                  "⚠ Escolha os itens obrigatórios antes de continuar"
+                );
 
-setTimeout(()=>{
+                setTimeout(() => {
 
-setMensagemErro("");
+                  setMensagemErro("");
 
-},3000);
+                }, 3000);
 
-return;
+                return;
 
-}
+              }
 
-setMostrarGrupos(false);
+              setMostrarGrupos(false);
 
-setCarrinho(prev=>[
+              setCarrinho(prev => [
 
-...prev,
+                ...prev,
 
-{
-...produtoSelecionado,
+                {
+                  ...produtoSelecionado,
 
-preco:
+                  preco:
 
-converterPreco(
-produtoSelecionado.preco
-)
+                    converterPreco(
+                      produtoSelecionado.preco
+                    )
 
-+
+                    +
 
-Object.values(
-selecoesGrupos
-).reduce(
+                    Object.values(
+                      selecoesGrupos
+                    ).reduce(
 
-(total,item)=>
+                      (total, item) =>
 
-total +
-(Number(item.preco)||0),
+                        total +
+                        (Number(item.preco) || 0),
 
-0
-),
+                      0
+                    ),
 
-selecoes:selecoesGrupos,
+                  selecoes: selecoesGrupos,
 
-quantidade:1
-}
+                  quantidade: 1
+                }
 
-]);
+              ]);
 
-}}
+            }}
 
->
+          >
 
-Confirmar
+            Confirmar
 
-</button>
+          </button>
 
-</div>
+        </div>
 
-)}
+      )}
 
       <button style={styles.buttonSecondary} onClick={voltar}>VOLTAR</button>
     </div>
@@ -1192,128 +1192,128 @@ export default function App() {
   const [logoLoading, setLogoLoading] = useState(false);
   const [nomeSucesso, setNomeSucesso] = useState("");
   const [dadosImpressao, setDadosImpressao] = useState(null);
-const trocarTelaComLogo = (novaTela) => {
-  setLogoLoading(true);
-
-  setTimeout(() => {
-    setTela(novaTela);
+  const trocarTelaComLogo = (novaTela) => {
+    setLogoLoading(true);
 
     setTimeout(() => {
-      setLogoLoading(false);
-    }, 700);
+      setTela(novaTela);
 
-  }, 500);
-};
+      setTimeout(() => {
+        setLogoLoading(false);
+      }, 700);
+
+    }, 500);
+  };
   // SEED INICIAL E HIGIENIZAÇÃO DE MEMÓRIA ANTERIOR CORROMPIDA
-useEffect(() => {
-  // limpa dados antigos
-  localStorage.removeItem("carrinho");
+  useEffect(() => {
+    // limpa dados antigos
+    localStorage.removeItem("carrinho");
 
-  const catsExistentes =
-    localStorage.getItem("categorias");
+    const catsExistentes =
+      localStorage.getItem("categorias");
 
-  const prodsExistentes =
-    localStorage.getItem("produtos");
+    const prodsExistentes =
+      localStorage.getItem("produtos");
 
-  if (!catsExistentes || !prodsExistentes) {
-    try {
+    if (!catsExistentes || !prodsExistentes) {
+      try {
 
-      const menuOriginal = carregarMenu() || {
-  categorias: []
-};
+        const menuOriginal = carregarMenu() || {
+          categorias: []
+        };
 
-console.log(menuOriginal);
+        console.log(menuOriginal);
 
-      if (
-        menuOriginal &&
-        menuOriginal.categorias
-      ) {
+        if (
+          menuOriginal &&
+          menuOriginal.categorias
+        ) {
 
-        const categoriasProntas =
-          menuOriginal.categorias.map(cat => ({
-            nome: cat.nome,
-            emoji: cat.emoji
-          }));
+          const categoriasProntas =
+            menuOriginal.categorias.map(cat => ({
+              nome: cat.nome,
+              emoji: cat.emoji
+            }));
 
-        const produtosProntos = [];
+          const produtosProntos = [];
 
-        menuOriginal.categorias.forEach(cat => {
+          menuOriginal.categorias.forEach(cat => {
 
-          if (cat.produtos) {
+            if (cat.produtos) {
 
-            cat.produtos.forEach(prod => {
+              cat.produtos.forEach(prod => {
 
-              produtosProntos.push({
-                id: prod.id,
-                nome: prod.nome,
-                preco: prod.preco,
-                descricao: prod.descricao,
-                categoria: cat.nome,
-                imagem: "/placeholder.png",
-                ativo: true,
+                produtosProntos.push({
+                  id: prod.id,
+                  nome: prod.nome,
+                  preco: prod.preco,
+                  descricao: prod.descricao,
+                  categoria: cat.nome,
+                  imagem: "./placeholder.png",
+                  ativo: true,
 
-                grupos: prod.grupos || [],
-                complementos: prod.complementos || []
+                  grupos: prod.grupos || [],
+                  complementos: prod.complementos || []
+                });
+
               });
 
-            });
+            }
 
-          }
+          });
 
-        });
+          localStorage.setItem(
+            "categorias",
+            JSON.stringify(categoriasProntas)
+          );
 
-        localStorage.setItem(
-          "categorias",
-          JSON.stringify(categoriasProntas)
+          localStorage.setItem(
+            "produtos",
+            JSON.stringify(produtosProntos)
+          );
+        }
+
+      } catch (err) {
+
+        console.error(
+          "Erro na inicialização do menu",
+          err
         );
 
-        localStorage.setItem(
-          "produtos",
-          JSON.stringify(produtosProntos)
-        );
       }
-
-    } catch (err) {
-
-      console.error(
-        "Erro na inicialização do menu",
-        err
-      );
-
     }
-  }
 
-}, []);
-return (
-  <div>
+  }, []);
+  return (
+    <div>
 
-    {logoLoading && (
-      <div
-        style={{
-          position: "fixed",
-          top:0,
-          left:0,
-          width:"100%",
-          height:"100%",
-          background:"#000",
-          display:"flex",
-          justifyContent:"center",
-          alignItems:"center",
-          zIndex:999999
-        }}
-      >
-        <img
-          src="/logo.png"
-          alt="Logo"
+      {logoLoading && (
+        <div
           style={{
-            width:"250px",
-            animation:"pulse 1s infinite"
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            background: "#000",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 999999
           }}
-        />
-      </div>
-    )}
+        >
+          <img
+            src="./logo.png"
+            alt="Logo"
+            style={{
+              width: "250px",
+              animation: "pulse 1s infinite"
+            }}
+          />
+        </div>
+      )}
 
-    <style>{`
+      <style>{`
       @media print {
           .no-print { display: none !important; }
           body, html { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
@@ -1335,31 +1335,31 @@ return (
         />
       )}
 
-     {tela === "admin" && (
-  <AdminScreen
-    voltar={() => trocarTelaComLogo("start")}
-  />
-)}
+      {tela === "admin" && (
+        <AdminScreen
+          voltar={() => trocarTelaComLogo("start")}
+        />
+      )}
 
-{tela === "totem" && (
-  <TotemScreen
-    voltar={() => trocarTelaComLogo("start")}
-    setDadosImpressao={setDadosImpressao}
-    onFinalizarSucesso={(nome) => {
-      setNomeSucesso(nome);
-      setTela("sucesso");
-    }}
-  />
-)}
+      {tela === "totem" && (
+        <TotemScreen
+          voltar={() => trocarTelaComLogo("start")}
+          setDadosImpressao={setDadosImpressao}
+          onFinalizarSucesso={(nome) => {
+            setNomeSucesso(nome);
+            setTela("sucesso");
+          }}
+        />
+      )}
 
-{tela === "sucesso" && (
-  <SuccessScreen
-    nome={nomeSucesso}
-    voltarAoInicio={() => trocarTelaComLogo("start")}
-  />
-)}
+      {tela === "sucesso" && (
+        <SuccessScreen
+          nome={nomeSucesso}
+          voltarAoInicio={() => trocarTelaComLogo("start")}
+        />
+      )}
 
-<ComandaImpressao pedido={dadosImpressao} />
+      <ComandaImpressao pedido={dadosImpressao} />
     </div>
   );
 }
@@ -1406,16 +1406,16 @@ const styles = {
   addButton: { width: "100%", padding: "12px", background: "#00cc66", border: "none", color: "#fff" },
   buttonSecondary: { marginTop: "30px", padding: "12px 30px", background: "#ffcc00", border: "none", borderRadius: "12px", fontWeight: "bold", cursor: "pointer" },
   cartIcon: { background: "#ffcc00", padding: "12px 25px", borderRadius: "30px", color: "#000", fontWeight: "bold", fontSize: "20px", cursor: "pointer" },
-  carrinhoSidebar: { 
-    position: "fixed", 
-    bottom: 0, 
-    left: 0, 
-    width: "100vw", 
-    maxHeight: "85vh", 
-    background: "#111", 
-    borderTop: "5px solid #ffcc00", 
-    borderRadius: "35px 35px 0 0", 
-    padding: "20px 40px", 
+  carrinhoSidebar: {
+    position: "fixed",
+    bottom: 0,
+    left: 0,
+    width: "100vw",
+    maxHeight: "85vh",
+    background: "#111",
+    borderTop: "5px solid #ffcc00",
+    borderRadius: "35px 35px 0 0",
+    padding: "20px 40px",
     zIndex: 99999,
     boxShadow: "0 -10px 40px rgba(0,0,0,0.8)",
     transition: "all 0.3s ease-in-out"
@@ -1427,7 +1427,7 @@ const styles = {
   teclado: { display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "20px", justifyContent: "center", padding: "20px", background: "#111", borderRadius: "15px" },
   tecla: { width: "60px", height: "60px", border: "none", borderRadius: "12px", background: "#ffcc00", fontSize: "22px", fontWeight: "bold", cursor: "pointer" },
   teclaEspecial: { padding: "15px 25px", border: "none", borderRadius: "12px", background: "#00cc66", color: "#fff", fontWeight: "bold", fontSize: "18px", cursor: "pointer" },
-  
+
   successContainer: { height: "100vh", width: "100vw", background: "#050505", display: "flex", justifyContent: "center", alignItems: "center", position: "relative", overflow: "hidden" },
   successCard: { background: "#111", padding: "50px", borderRadius: "30px", border: "2px solid #222", textAlign: "center", boxShadow: "0 20px 40px rgba(0,0,0,0.5)", zIndex: 10, maxWidth: "600px", width: "90%", animation: "fadeIn 0.6s ease" },
   successCheck: { width: "100px", height: "100px", background: "#00cc66", borderRadius: "50%", display: "flex", justifyContent: "center", alignItems: "center", fontSize: "50px", color: "#fff", margin: "0 auto 20px", fontWeight: "bold" }
